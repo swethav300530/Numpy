@@ -1,0 +1,43 @@
+import numpy as np
+
+# Step 1: Set seed
+np.random.seed(10)
+
+# Step 2: Number of students
+n = 100
+
+# Step 3: Generate dataset
+age = np.random.randint(18, 25, n)
+marks = np.random.randint(0, 101, n)
+study_hours = np.random.uniform(1, 10, n)
+
+# Pass/Fail logic
+passed = np.where(marks >= 40, 1, 0)
+
+# Combine dataset
+dataset = np.column_stack((age, marks, study_hours, passed))
+
+# Step 4: Display dataset
+print("----- SAMPLE DATA -----")
+print(dataset[:5])
+
+# Step 5: Analysis
+print("\n----- ANALYSIS -----")
+
+print("Average Age:", np.mean(age))
+print("Average Marks:", np.mean(marks))
+print("Average Study Hours:", np.mean(study_hours))
+
+print("Maximum Marks:", np.max(marks))
+print("Minimum Marks:", np.min(marks))
+
+pass_percentage = np.mean(passed) * 100
+print("Pass Percentage:", pass_percentage)
+
+# Step 6: Save dataset
+np.savetxt("student_data.csv", dataset,
+           delimiter=",",
+           header="Age,Marks,StudyHours,Passed",
+           comments='')
+
+print("\nDataset saved as student_data.csv")
